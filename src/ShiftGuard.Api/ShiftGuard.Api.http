@@ -1,0 +1,73 @@
+# Requests for VS Code REST Client, Visual Studio or Rider.
+# Start the API first:  dotnet run --project src/ShiftGuard.Api
+# The sample data seeds next week's roster; pick IDs from the list calls and paste them below.
+
+@baseUrl = http://localhost:5263/api
+@week = 2026-11-30
+@shiftId = 00000000-0000-0000-0000-000000000000
+@employeeId = 00000000-0000-0000-0000-000000000000
+
+### Rule limits
+GET {{baseUrl}}/settings
+
+### Change rule limits
+PUT {{baseUrl}}/settings
+Content-Type: application/json
+
+{
+  "maxHoursPerDay": 12,
+  "maxHoursPerWeek": 48,
+  "minRestHoursBetweenShifts": 11,
+  "maxConsecutiveWorkingDays": 6,
+  "weekStartsOn": "Monday"
+}
+
+### Employees
+GET {{baseUrl}}/employees
+
+### Create an employee
+POST {{baseUrl}}/employees
+Content-Type: application/json
+
+{
+  "name": "Placeholder Employee",
+  "role": "Nurse",
+  "contractedWeeklyHours": 37.5
+}
+
+### Shifts in a date range (inclusive)
+GET {{baseUrl}}/shifts?from={{week}}&to=2026-12-06
+
+### Create a night shift (end before start = finishes the next day)
+POST {{baseUrl}}/shifts
+Content-Type: application/json
+
+{
+  "date": "2026-12-07",
+  "startTime": "22:00",
+  "endTime": "06:00",
+  "requiredRole": "Nurse"
+}
+
+### Assign an employee (422 with every broken rule if not allowed)
+PUT {{baseUrl}}/shifts/{{shiftId}}/assignment
+Content-Type: application/json
+
+{
+  "employeeId": "{{employeeId}}"
+}
+
+### Unassign
+DELETE {{baseUrl}}/shifts/{{shiftId}}/assignment
+
+### Validate a week (any date in the week works)
+GET {{baseUrl}}/weeks/{{week}}/validation
+
+### Publish a week (only when validation is clean)
+POST {{baseUrl}}/weeks/{{week}}/publish
+
+### Hours per employee: regular vs overtime
+GET {{baseUrl}}/weeks/{{week}}/hours
+
+### Audit trail, newest first
+GET {{baseUrl}}/audit?take=50

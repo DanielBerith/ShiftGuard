@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ShiftGuard.Api/ShiftGuard.Api.csproj" />
+    <Project Path="src/ShiftGuard.Application/ShiftGuard.Application.csproj" />
+    <Project Path="src/ShiftGuard.Domain/ShiftGuard.Domain.csproj" />
+    <Project Path="src/ShiftGuard.Infrastructure/ShiftGuard.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ShiftGuard.IntegrationTests/ShiftGuard.IntegrationTests.csproj" />
+    <Project Path="tests/ShiftGuard.UnitTests/ShiftGuard.UnitTests.csproj" />
+  </Folder>
+</Solution>
