@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "K+pXuaiENlY=",
+  "success": true,
+  "projectFilePath": "C:\\Workspace\\ShiftGuard\\src\\ShiftGuard.Application\\ShiftGuard.Application.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\danie\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.15\\microsoft.extensions.dependencyinjection.abstractions.10.0.15.nupkg.sha512",
+    "C:\\Users\\danie\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\10.0.15\\microsoft.extensions.logging.abstractions.10.0.15.nupkg.sha512"
+  ],
+  "logs": []
+}

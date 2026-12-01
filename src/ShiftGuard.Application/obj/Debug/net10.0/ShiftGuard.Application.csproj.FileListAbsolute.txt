@@ -1,0 +1,16 @@
+C:\Workspace\ShiftGuard\src\ShiftGuard.Application\obj\Debug\net10.0\ShiftGuard.Application.csproj.AssemblyReference.cache
+C:\Workspace\ShiftGuard\src\ShiftGuard.Application\obj\Debug\net10.0\ShiftGuard.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Workspace\ShiftGuard\src\ShiftGuard.Application\obj\Debug\net10.0\ShiftGuard.Application.AssemblyInfoInputs.cache
+C:\Workspace\ShiftGuard\src\ShiftGuard.Application\obj\Debug\net10.0\ShiftGuard.Application.AssemblyInfo.cs
+C:\Workspace\ShiftGuard\src\ShiftGuard.Application\obj\Debug\net10.0\ShiftGuard.Application.csproj.CoreCompileInputs.cache
+C:\Workspace\ShiftGuard\src\ShiftGuard.Application\bin\Debug\net10.0\ShiftGuard.Application.deps.json
+C:\Workspace\ShiftGuard\src\ShiftGuard.Application\bin\Debug\net10.0\ShiftGuard.Application.dll
+C:\Workspace\ShiftGuard\src\ShiftGuard.Application\bin\Debug\net10.0\ShiftGuard.Application.pdb
+C:\Workspace\ShiftGuard\src\ShiftGuard.Application\bin\Debug\net10.0\ShiftGuard.Domain.dll
+C:\Workspace\ShiftGuard\src\ShiftGuard.Application\bin\Debug\net10.0\ShiftGuard.Domain.pdb
+C:\Workspace\ShiftGuard\src\ShiftGuard.Application\obj\Debug\net10.0\ShiftGua.8D76E2F5.Up2Date
+C:\Workspace\ShiftGuard\src\ShiftGuard.Application\obj\Debug\net10.0\ShiftGuard.Application.dll
+C:\Workspace\ShiftGuard\src\ShiftGuard.Application\obj\Debug\net10.0\refint\ShiftGuard.Application.dll
+C:\Workspace\ShiftGuard\src\ShiftGuard.Application\obj\Debug\net10.0\ShiftGuard.Application.pdb
+C:\Workspace\ShiftGuard\src\ShiftGuard.Application\obj\Debug\net10.0\ref\ShiftGuard.Application.dll
+C:\Workspace\ShiftGuard\src\ShiftGuard.Application\obj\Debug\net10.0\ShiftGuard.Application.sourcelink.json

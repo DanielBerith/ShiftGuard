@@ -1,0 +1,12 @@
+C:\Workspace\ShiftGuard\src\ShiftGuard.Domain\bin\Debug\net10.0\ShiftGuard.Domain.deps.json
+C:\Workspace\ShiftGuard\src\ShiftGuard.Domain\bin\Debug\net10.0\ShiftGuard.Domain.dll
+C:\Workspace\ShiftGuard\src\ShiftGuard.Domain\bin\Debug\net10.0\ShiftGuard.Domain.pdb
+C:\Workspace\ShiftGuard\src\ShiftGuard.Domain\obj\Debug\net10.0\ShiftGuard.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Workspace\ShiftGuard\src\ShiftGuard.Domain\obj\Debug\net10.0\ShiftGuard.Domain.AssemblyInfoInputs.cache
+C:\Workspace\ShiftGuard\src\ShiftGuard.Domain\obj\Debug\net10.0\ShiftGuard.Domain.AssemblyInfo.cs
+C:\Workspace\ShiftGuard\src\ShiftGuard.Domain\obj\Debug\net10.0\ShiftGuard.Domain.csproj.CoreCompileInputs.cache
+C:\Workspace\ShiftGuard\src\ShiftGuard.Domain\obj\Debug\net10.0\ShiftGuard.Domain.dll
+C:\Workspace\ShiftGuard\src\ShiftGuard.Domain\obj\Debug\net10.0\refint\ShiftGuard.Domain.dll
+C:\Workspace\ShiftGuard\src\ShiftGuard.Domain\obj\Debug\net10.0\ShiftGuard.Domain.pdb
+C:\Workspace\ShiftGuard\src\ShiftGuard.Domain\obj\Debug\net10.0\ref\ShiftGuard.Domain.dll
+C:\Workspace\ShiftGuard\src\ShiftGuard.Domain\obj\Debug\net10.0\ShiftGuard.Domain.sourcelink.json

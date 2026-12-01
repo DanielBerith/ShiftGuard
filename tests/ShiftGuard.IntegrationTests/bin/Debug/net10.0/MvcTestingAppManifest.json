@@ -1,0 +1,6 @@
+{
+  "ShiftGuard.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Workspace\\ShiftGuard\\src\\ShiftGuard.Api",
+  "ShiftGuard.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Workspace\\ShiftGuard\\src\\ShiftGuard.Application",
+  "ShiftGuard.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Workspace\\ShiftGuard\\src\\ShiftGuard.Domain",
+  "ShiftGuard.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Workspace\\ShiftGuard\\src\\ShiftGuard.Infrastructure"
+}
