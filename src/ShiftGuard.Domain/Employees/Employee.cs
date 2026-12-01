@@ -35,9 +35,13 @@ public sealed class Employee : AggregateRoot
 
     public void Update(string name, RoleName role, decimal contractedWeeklyHours)
     {
-        Name = ValidateName(name);
-        Role = role;
-        ContractedWeeklyHours = ValidateHours(contractedWeeklyHours);
+        // Validate everything before changing anything, so a rejected update leaves the employee as it was.
+        var validName = ValidateName(name);
+        var validHours = ValidateHours(contractedWeeklyHours);
+
+        Name = validName;
+        Role = role ?? throw new ArgumentNullException(nameof(role));
+        ContractedWeeklyHours = validHours;
     }
 
     private static string ValidateName(string? name)

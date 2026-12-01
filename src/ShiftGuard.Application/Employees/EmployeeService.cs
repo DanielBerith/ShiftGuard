@@ -18,7 +18,10 @@ public sealed class EmployeeService(IEmployeeRepository employees, IUnitOfWork u
         return employee is null ? Errors.EmployeeNotFound(id) : EmployeeDto.From(employee);
     }
 
-    public async Task<EmployeeDto> CreateAsync(EmployeeRequest request, CancellationToken cancellationToken)
+    public Task<EmployeeDto> CreateAsync(EmployeeRequest request, CancellationToken cancellationToken)
+        => unitOfWork.InTransactionAsync(ct => CreateCoreAsync(request, ct), cancellationToken);
+
+    private async Task<EmployeeDto> CreateCoreAsync(EmployeeRequest request, CancellationToken cancellationToken)
     {
         var employee = Employee.Create(request.Name, RoleName.From(request.Role), request.ContractedWeeklyHours);
         employees.Add(employee);
@@ -30,7 +33,10 @@ public sealed class EmployeeService(IEmployeeRepository employees, IUnitOfWork u
     /// Changing an employee's role or hours does not touch existing assignments; any assignment that
     /// no longer fits shows up when the week is validated, and blocks publishing until fixed.
     /// </summary>
-    public async Task<Result<EmployeeDto>> UpdateAsync(Guid id, EmployeeRequest request, CancellationToken cancellationToken)
+    public Task<Result<EmployeeDto>> UpdateAsync(Guid id, EmployeeRequest request, CancellationToken cancellationToken)
+        => unitOfWork.InTransactionAsync(ct => UpdateCoreAsync(id, request, ct), cancellationToken);
+
+    private async Task<Result<EmployeeDto>> UpdateCoreAsync(Guid id, EmployeeRequest request, CancellationToken cancellationToken)
     {
         var employee = await employees.GetByIdAsync(id, cancellationToken);
         if (employee is null)

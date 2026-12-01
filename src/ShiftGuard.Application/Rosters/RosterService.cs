@@ -24,7 +24,10 @@ public sealed class RosterService(
     }
 
     /// <summary>Publishes the week if, and only if, validation is clean. Locks every shift in it.</summary>
-    public async Task<Result<PublishedWeekDto>> PublishWeekAsync(DateOnly date, CancellationToken cancellationToken)
+    public Task<Result<PublishedWeekDto>> PublishWeekAsync(DateOnly date, CancellationToken cancellationToken)
+        => unitOfWork.InTransactionAsync(ct => PublishWeekCoreAsync(date, ct), cancellationToken);
+
+    private async Task<Result<PublishedWeekDto>> PublishWeekCoreAsync(DateOnly date, CancellationToken cancellationToken)
     {
         var (validation, existing) = await ValidateCoreAsync(date, cancellationToken);
 

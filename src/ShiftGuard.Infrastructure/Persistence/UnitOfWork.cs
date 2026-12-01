@@ -1,4 +1,6 @@
+using Microsoft.EntityFrameworkCore;
 using ShiftGuard.Application.Abstractions;
+using ShiftGuard.Application.Common;
 using ShiftGuard.Domain.Common;
 
 namespace ShiftGuard.Infrastructure.Persistence;
@@ -6,7 +8,7 @@ namespace ShiftGuard.Infrastructure.Persistence;
 internal sealed class UnitOfWork(ShiftGuardDbContext db, IDomainEventDispatcher dispatcher) : IUnitOfWork
 {
     // Handlers may change aggregates and raise further events; this stops a handler cycle from spinning forever.
-    private const int MaxDispatchRounds = 10;
+    internal const int MaxDispatchRounds = 10;
 
     public async Task SaveChangesAsync(CancellationToken cancellationToken)
     {
@@ -37,5 +39,33 @@ internal sealed class UnitOfWork(ShiftGuardDbContext db, IDomainEventDispatcher 
         }
 
         await db.SaveChangesAsync(cancellationToken);
+    }
+
+    public async Task<T> InTransactionAsync<T>(Func<CancellationToken, Task<T>> operation, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(operation);
+
+        if (db.Database.CurrentTransaction is not null)
+        {
+            return await operation(cancellationToken);
+        }
+
+        // On SQLite this issues BEGIN IMMEDIATE, which takes the database write lock up front: concurrent
+        // writers queue here (Microsoft.Data.Sqlite retries while the database is busy) instead of all
+        // reading the same "before" state. Another provider needs an equivalent (e.g. serializable or a row lock).
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+
+        var result = await operation(cancellationToken);
+
+        if (result is Result { IsSuccess: false })
+        {
+            await transaction.RollbackAsync(cancellationToken);
+        }
+        else
+        {
+            await transaction.CommitAsync(cancellationToken);
+        }
+
+        return result;
     }
 }

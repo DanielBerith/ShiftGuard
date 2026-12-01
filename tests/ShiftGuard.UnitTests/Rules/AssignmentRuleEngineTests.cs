@@ -8,16 +8,6 @@ namespace ShiftGuard.UnitTests.Rules;
 
 public class AssignmentRuleEngineTests
 {
-    private static readonly AssignmentRuleEngine Engine = new(
-    [
-        new NoOverlappingShiftsRule(),
-        new RoleMatchRule(),
-        new MaxDailyHoursRule(),
-        new MaxWeeklyHoursRule(),
-        new MinimumRestRule(),
-        new MaxConsecutiveDaysRule(),
-    ]);
-
     [Fact]
     public void Collects_violations_from_every_rule()
     {

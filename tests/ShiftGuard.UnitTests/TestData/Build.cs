@@ -16,6 +16,17 @@ internal static class Build
     public static readonly RoleName Doctor = RoleName.From("Doctor");
     public static readonly DateTimeOffset Now = new(2026, 11, 27, 9, 0, 0, TimeSpan.Zero);
 
+    /// <summary>An engine with every production rule.</summary>
+    public static readonly AssignmentRuleEngine Engine = new(
+    [
+        new NoOverlappingShiftsRule(),
+        new RoleMatchRule(),
+        new MaxDailyHoursRule(),
+        new MaxWeeklyHoursRule(),
+        new MinimumRestRule(),
+        new MaxConsecutiveDaysRule(),
+    ]);
+
     public static DateOnly Date(string iso) => DateOnly.ParseExact(iso, "yyyy-MM-dd", CultureInfo.InvariantCulture);
 
     public static TimeOnly Time(string hhmm) => TimeOnly.ParseExact(hhmm, "HH:mm", CultureInfo.InvariantCulture);

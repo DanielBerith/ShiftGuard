@@ -12,15 +12,7 @@ public class RosterValidatorTests
 {
     private static readonly DateRange Week = new(Date("2026-11-30"), Date("2026-12-06"));
 
-    private static readonly RosterValidator Validator = new(new AssignmentRuleEngine(
-    [
-        new NoOverlappingShiftsRule(),
-        new RoleMatchRule(),
-        new MaxDailyHoursRule(),
-        new MaxWeeklyHoursRule(),
-        new MinimumRestRule(),
-        new MaxConsecutiveDaysRule(),
-    ]));
+    private static readonly RosterValidator Validator = new(Engine);
 
     [Fact]
     public void Fully_covered_week_without_violations_is_valid()

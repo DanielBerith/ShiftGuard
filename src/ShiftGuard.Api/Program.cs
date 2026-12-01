@@ -12,6 +12,10 @@ builder.Services.AddInfrastructure();
 
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ApiExceptionHandler>();
+
+// Malformed requests (missing fields, unreadable JSON, bad route values) are explained by ApiExceptionHandler
+// in every environment, not only in Development where ASP.NET throws for them by default.
+builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = true);
 builder.Services.AddOpenApi();
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));

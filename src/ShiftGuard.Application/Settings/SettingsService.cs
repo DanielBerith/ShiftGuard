@@ -38,7 +38,10 @@ public sealed class SettingsService(IRosterSettingsRepository settings, IUnitOfW
         => RosterSettingsDto.From(await settings.GetAsync(cancellationToken));
 
     /// <summary>New limits apply to future checks; existing assignments are re-judged when a week is validated.</summary>
-    public async Task<RosterSettingsDto> UpdateAsync(RosterSettingsRequest request, CancellationToken cancellationToken)
+    public Task<RosterSettingsDto> UpdateAsync(RosterSettingsRequest request, CancellationToken cancellationToken)
+        => unitOfWork.InTransactionAsync(ct => UpdateCoreAsync(request, ct), cancellationToken);
+
+    private async Task<RosterSettingsDto> UpdateCoreAsync(RosterSettingsRequest request, CancellationToken cancellationToken)
     {
         var current = await settings.GetAsync(cancellationToken);
         current.Update(

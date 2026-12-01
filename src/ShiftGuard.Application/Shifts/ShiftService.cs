@@ -40,7 +40,10 @@ public sealed class ShiftService(
         return shift is null ? Errors.ShiftNotFound(id) : ShiftDto.From(shift);
     }
 
-    public async Task<Result<ShiftDto>> CreateAsync(ShiftRequest request, CancellationToken cancellationToken)
+    public Task<Result<ShiftDto>> CreateAsync(ShiftRequest request, CancellationToken cancellationToken)
+        => unitOfWork.InTransactionAsync(ct => CreateCoreAsync(request, ct), cancellationToken);
+
+    private async Task<Result<ShiftDto>> CreateCoreAsync(ShiftRequest request, CancellationToken cancellationToken)
     {
         var role = RoleName.From(request.RequiredRole);
 
@@ -59,7 +62,10 @@ public sealed class ShiftService(
     /// Replaces a shift's date, times and role. If someone is assigned, the new slot is checked
     /// against the rules for them first, so an edit cannot sneak a violation past the assignment check.
     /// </summary>
-    public async Task<Result<ShiftDto>> UpdateAsync(Guid id, ShiftRequest request, CancellationToken cancellationToken)
+    public Task<Result<ShiftDto>> UpdateAsync(Guid id, ShiftRequest request, CancellationToken cancellationToken)
+        => unitOfWork.InTransactionAsync(ct => UpdateCoreAsync(id, request, ct), cancellationToken);
+
+    private async Task<Result<ShiftDto>> UpdateCoreAsync(Guid id, ShiftRequest request, CancellationToken cancellationToken)
     {
         var shift = await shifts.GetByIdAsync(id, cancellationToken);
         if (shift is null)
@@ -99,7 +105,10 @@ public sealed class ShiftService(
         return ShiftDto.From(shift);
     }
 
-    public async Task<Result> DeleteAsync(Guid id, CancellationToken cancellationToken)
+    public Task<Result> DeleteAsync(Guid id, CancellationToken cancellationToken)
+        => unitOfWork.InTransactionAsync(ct => DeleteCoreAsync(id, ct), cancellationToken);
+
+    private async Task<Result> DeleteCoreAsync(Guid id, CancellationToken cancellationToken)
     {
         var shift = await shifts.GetByIdAsync(id, cancellationToken);
         if (shift is null)
@@ -119,7 +128,10 @@ public sealed class ShiftService(
     }
 
     /// <summary>Assigns (or reassigns) an employee after checking every rule. Nothing is saved if any rule is broken.</summary>
-    public async Task<Result<ShiftDto>> AssignAsync(Guid shiftId, AssignEmployeeRequest request, CancellationToken cancellationToken)
+    public Task<Result<ShiftDto>> AssignAsync(Guid shiftId, AssignEmployeeRequest request, CancellationToken cancellationToken)
+        => unitOfWork.InTransactionAsync(ct => AssignCoreAsync(shiftId, request, ct), cancellationToken);
+
+    private async Task<Result<ShiftDto>> AssignCoreAsync(Guid shiftId, AssignEmployeeRequest request, CancellationToken cancellationToken)
     {
         var shift = await shifts.GetByIdAsync(shiftId, cancellationToken);
         if (shift is null)
@@ -157,7 +169,10 @@ public sealed class ShiftService(
         return ShiftDto.From(shift);
     }
 
-    public async Task<Result<ShiftDto>> UnassignAsync(Guid shiftId, CancellationToken cancellationToken)
+    public Task<Result<ShiftDto>> UnassignAsync(Guid shiftId, CancellationToken cancellationToken)
+        => unitOfWork.InTransactionAsync(ct => UnassignCoreAsync(shiftId, ct), cancellationToken);
+
+    private async Task<Result<ShiftDto>> UnassignCoreAsync(Guid shiftId, CancellationToken cancellationToken)
     {
         var shift = await shifts.GetByIdAsync(shiftId, cancellationToken);
         if (shift is null)

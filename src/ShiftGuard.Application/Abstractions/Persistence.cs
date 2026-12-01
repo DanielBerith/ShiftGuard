@@ -62,4 +62,12 @@ public interface IUnitOfWork
     /// handlers added, such as audit entries) in one transaction.
     /// </summary>
     Task SaveChangesAsync(CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Runs a use case inside one database transaction that holds the write lock from its first read,
+    /// so "check the rules, then save" cannot interleave with another request doing the same.
+    /// Commits when the operation returns normally, unless it returns a failed <see cref="Common.Result"/>;
+    /// rolls back on a failed result or an exception. Nested calls join the outer transaction.
+    /// </summary>
+    Task<T> InTransactionAsync<T>(Func<CancellationToken, Task<T>> operation, CancellationToken cancellationToken);
 }

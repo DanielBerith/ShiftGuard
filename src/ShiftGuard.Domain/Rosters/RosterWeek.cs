@@ -69,7 +69,7 @@ public sealed class RosterWeek : AggregateRoot
             week.StartDate,
             week.EndDate,
             validation.Shifts.Select(s => s.Id).ToList(),
-            validation.Shifts.Select(s => s.AssignedEmployeeId!.Value).Distinct().ToList(),
+            validation.Shifts.Where(s => s.IsAssigned).Select(s => s.AssignedEmployeeId!.Value).Distinct().ToList(),
             publishedBy,
             now));
 

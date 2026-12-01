@@ -87,8 +87,10 @@ Time always comes from `TimeProvider` (the tests use `FakeTimeProvider`).
 
 ## Known limitations (v1)
 
-- No concurrency control: two simultaneous assignments for the same person can both pass the checks.
-  Add a concurrency token or serialise writes per employee before multi-user use.
+- Every write runs its rule checks and save in one transaction (`IUnitOfWork.InTransactionAsync`). On SQLite
+  that is `BEGIN IMMEDIATE`, which serialises writers, so simultaneous conflicting assignments cannot both
+  pass (see `ConcurrencyApiTests`). Moving to another database needs an equivalent lock or isolation level.
+- There is no optimistic concurrency on edits: if two managers edit the same shift, the last save wins.
 - Changing settings or an employee's role does not revalidate existing assignments; week validation
   reports them and publishing is blocked until they are fixed.
 - Employees cannot be deleted yet (shifts reference them).
